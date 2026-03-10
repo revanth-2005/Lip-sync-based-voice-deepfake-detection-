@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+uploads/*
+!uploads/.gitkeep
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,3 @@
+@echo off
+echo Opening DeepGuard AI Web Application...
+start "" "index.html"

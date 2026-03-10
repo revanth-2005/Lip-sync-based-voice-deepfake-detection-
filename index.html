@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DeepGuard AI - Enterprise-grade multi-modal deepfake detection system.">
+    <meta name="keywords" content="cybersecurity, deepfake detection, AI, forensics, biometric authentication">
+    <title>DeepGuard AI | Enterprise Deepfake Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Added Space Mono for tech numbers and JETBRAINS MONO for code-like text if available, else standard fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Icon shape: Shield/Hexagon -->
+                    <path d="M20 5L35 12.5V27.5L20 35L5 27.5V12.5L20 5Z" stroke="url(#gradient1)" stroke-width="2" />
+                    <circle cx="20" cy="20" r="8" fill="url(#gradient2)" />
+                    <defs>
+                        <!-- Blue Gradient -->
+                        <linearGradient id="gradient1" x1="5" y1="5" x2="35" y2="35">
+                            <stop offset="0%" stop-color="#3b82f6" />
+                            <stop offset="100%" stop-color="#2563eb" />
+                        </linearGradient>
+                        <!-- Cyan/Teal Gradient -->
+                        <linearGradient id="gradient2" x1="12" y1="12" x2="28" y2="28">
+                            <stop offset="0%" stop-color="#06b6d4" />
+                            <stop offset="100%" stop-color="#0ea5e9" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">DeepGuard <span style="color: var(--primary)">AI</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#detection" class="nav-link">Analysis</a></li>
+                <li><a href="#how-it-works" class="nav-link">Technology</a></li>
+                <li><a href="#results" class="nav-link">Benchmarks</a></li>
+                <li><a href="#about" class="nav-link">System</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🛡️</span>
+                    <span>System Status: Online | v1.0.4</span>
+                </div>
+                <h1 class="hero-title">
+                    Authenticate Digital Media with
+                    <span class="gradient-text">Neural Precision</span>
+                </h1>
+                <p class="hero-description">
+                    Enterprise-grade deepfake detection using multi-modal transformers.
+                    Analyze audio-visual synchronization anomalies in real-time.
+                </p>
+                <div class="hero-cta">
+                    <a href="#detection" class="btn btn-primary">
+                        <span>Initialize Scan</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary">
+                        <span>View Architecture</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">95.0%</div>
+                        <div class="stat-label">Detection Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">96.0%</div>
+                        <div class="stat-label">Recall Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">&lt;100ms</div>
+                        <div class="stat-label">Inference Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detection Section -->
+    <section class="detection-section" id="detection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Forensic Analysis Interface</h2>
+                <p class="section-description">Upload visual media for comprehensive biometric integrity verification
+                </p>
+            </div>
+
+            <div class="detection-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 8L32 40M32 8L20 20M32 8L44 20" stroke="url(#uploadGradient)" stroke-width="3"
+                                stroke-linecap="round" />
+                            <path d="M12 40L12 52C12 54.2091 13.7909 56 16 56L48 56C50.2091 56 52 54.2091 52 52L52 40"
+                                stroke="url(#uploadGradient)" stroke-width="3" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="uploadGradient" x1="12" y1="8" x2="52" y2="56">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#22d3ee" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <h3 class="upload-title">Drag & Drop Video File</h3>
+                        <p class="upload-description">or select via system explorer</p>
+                        <p class="upload-formats">Supported Formats: MP4, AVI, MKV (Max 100MB)</p>
+                        <input type="file" id="videoInput" accept="video/*" hidden>
+                    </div>
+                </div>
+
+                <div class="analysis-panel" id="analysisPanel" style="display: none;">
+                    <div class="video-preview-container">
+                        <div class="video-preview">
+                            <video id="videoPreview" controls></video>
+                        </div>
+                        <!-- Tech overlay info could go here -->
+                        <div
+                            style="position: absolute; top: 10px; left: 10px; font-family: 'Space Mono'; font-size: 10px; color: rgba(255,255,255,0.5);">
+                            SRC: <span id="videoName">file.mp4</span> | SIZE: <span id="videoSize">0MB</span>
+                        </div>
+                    </div>
+
+                    <div class="processing-sidebar">
+                        <div class="processing-status" id="processingStatus">
+                            <div
+                                style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                                <h3
+                                    style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);">
+                                    Processing Pipeline</h3>
+                                <span
+                                    style="color: var(--accent); font-family: 'Space Mono'; font-size: 0.8rem; animation: blink 1s infinite;">RUNNING...</span>
+                            </div>
+
+                            <div class="progress-bar"
+                                style="height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden;">
+                                <div class="progress-fill" id="progressFill"
+                                    style="height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease;">
+                                </div>
+                            </div>
+
+                            <div class="processing-steps" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <div class="step" id="step1">
+                                    <div class="step-icon"></div>
+                                    <div class="step-text" style="font-size: 0.9rem;">Acoustic Feature Extraction</div>
+                                </div>
+                                <div class="step" id="step2">
+                                    <div class="step-icon"></div>
+                                    <div class="step-text" style="font-size: 0.9rem;">Lip Region of Interest (ROI)</div>
+                                </div>
+                                <div class="step" id="step3">
+                                    <div class="step-icon"></div>
+                                    <div class="step-text" style="font-size: 0.9rem;">Transformer Inference</div>
+                                </div>
+                                <div class="step" id="step4">
+                                    <div class="step-icon"></div>
+                                    <div class="step-text" style="font-size: 0.9rem;">Final Authentication</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="results-panel" id="resultsPanel"
+                            style="display: none; border: none; padding: 0; background: transparent;">
+                            <div class="result-header"
+                                style="background: rgba(15, 23, 42, 0.8); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1rem;">
+                                <div class="result-icon" id="resultIcon" style="font-size: 2rem; margin-right: 1rem;">
+                                </div>
+                                <div>
+                                    <h3 class="result-title" id="resultTitle"
+                                        style="font-size: 1.1rem; margin-bottom: 0.2rem;"></h3>
+                                    <p class="result-subtitle" id="resultSubtitle"
+                                        style="font-size: 0.8rem; color: var(--text-secondary);"></p>
+                                </div>
+                            </div>
+
+                            <div class="confidence-meter" style="margin-bottom: 1.5rem;">
+                                <div class="confidence-label"
+                                    style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Model Confidence</span>
+                                    <span class="confidence-value" id="confidenceValue"
+                                        style="color: var(--text-primary); font-family: 'Space Mono';">0%</span>
+                                </div>
+                                <div class="confidence-bar"
+                                    style="height: 6px; background: rgba(0,0,0,0.3); border-radius: 3px; overflow: hidden;">
+                                    <div class="confidence-fill" id="confidenceFill"
+                                        style="height: 100%; width: 0%; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-label" style="font-size: 0.7rem; text-transform: uppercase;">Sync
+                                        Score</div>
+                                    <div class="metric-value" id="syncScore">--</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label" style="font-size: 0.7rem; text-transform: uppercase;">
+                                        Viseme Match</div>
+                                    <div class="metric-value" id="matchScore">--</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label" style="font-size: 0.7rem; text-transform: uppercase;">
+                                        Consistency</div>
+                                    <div class="metric-value" id="temporalScore">--</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label" style="font-size: 0.7rem; text-transform: uppercase;">
+                                        Spectral</div>
+                                    <div class="metric-value" id="spectralScore">--</div>
+                                </div>
+                            </div>
+
+                            <div class="detailed-analysis"
+                                style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+                                <div style="margin-bottom: 0.5rem; display: flex; gap: 0.5rem;">
+                                    <span style="color: var(--primary);">•</span>
+                                    <span id="mfccAnalysis">...</span>
+                                </div>
+                                <div style="margin-bottom: 0.5rem; display: flex; gap: 0.5rem;">
+                                    <span style="color: var(--primary);">•</span>
+                                    <span id="lipAnalysis">...</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <span style="color: var(--primary);">•</span>
+                                    <span id="attentionAnalysis">...</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-secondary" id="analyzeAnother"
+                                style="width: 100%; margin-top: 1.5rem;">
+                                <span>Reset Analysis</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core Architecture</h2>
+                <p class="section-description">Multi-stream neural network processing pipeline</p>
+            </div>
+
+            <!-- Removed the diagram for cleaner pro look, kept grid -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔊</div>
+                    <h3>Spectral Analysis</h3>
+                    <p>High-fidelity extraction of Mel-Frequency Cepstral Coefficients (MFCCs) to model biological voice
+                        traits.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Biometric ROI</h3>
+                    <p>Precise 68-point facial landmark detection narrowing focus to lip articulation dynamics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Cross-Modal Attention</h3>
+                    <p>Transformer-based fusion layer detecting minute temporal disconnects between audio and visual
+                        streams.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Low-Latency Inference</h3>
+                    <p>Optimized tensor operations ensuring sub-100ms processing for real-time applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">System Benchmarks</h2>
+                <p class="section-description">Evaluated against FaceForensics++ and FakeAVCeleb datasets</p>
+            </div>
+
+            <div class="performance-grid"
+                style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 3rem;">
+                <div class="performance-card" style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted);">Model Accuracy
+                        Comparison</h3>
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+                <div class="performance-card" style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted);">Biometric Metrics</h3>
+                    <canvas id="metricsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="nav-logo" style="margin-bottom: 1rem;">
+                        <span class="logo-text" style="font-size: 1.5rem;">DeepGuard <span
+                                style="color: var(--primary)">AI</span></span>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 300px;">
+                        Enterprise-grade deepfake detection system utilizing state-of-the-art multi-modal transformer
+                        architectures.
+                    </p>
+                </div>
+                <!-- Simplified footer links for pro look -->
+                <div class="footer-bottom"
+                    style="grid-column: 1 / -1; margin-top: 0; padding-top: 2rem; border-top: none; display: flex; justify-content: space-between;">
+                    <span>&copy; 2026 DeepGuard Security Systems. All Rights Reserved.</span>
+                    <span>System Version 1.0.4-stable</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
