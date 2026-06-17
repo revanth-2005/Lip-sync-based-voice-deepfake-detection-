@@ -122,6 +122,27 @@ async function startAnalysis() {
     processingStatus.style.display = 'block';
     resultsPanel.style.display = 'none';
 
+    // Start API request immediately in background
+    let backendPromise = null;
+    if (currentVideo) {
+        const formData = new FormData();
+        formData.append('video', currentVideo);
+        backendPromise = fetch('http://localhost:5000/api/analyze', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Server returned error status ' + response.status);
+            }
+            return response.json();
+        })
+        .catch(err => {
+            console.warn('Backend API request failed, falling back to simulation:', err);
+            return null;
+        });
+    }
+
     const steps = [
         { id: 'step1', duration: 1500, progress: 25, text: 'Extracting Acoustic Features (MFCC)...' },
         { id: 'step2', duration: 2000, progress: 50, text: 'Locating Facial Landmarks & Lip ROI...' },
@@ -153,8 +174,18 @@ async function startAnalysis() {
         if (icon) icon.innerHTML = '&#10003;'; // Checkmark
     }
 
+    // Wait for the backend response to finish if it hasn't already
+    let backendData = null;
+    if (backendPromise) {
+        try {
+            backendData = await backendPromise;
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
     // Show results
-    displayResults();
+    displayResults(backendData);
 }
 
 function sleep(ms) {
@@ -162,16 +193,42 @@ function sleep(ms) {
 }
 
 // ===== RESULTS DISPLAY =====
-function displayResults() {
+function displayResults(backendData) {
     processingStatus.style.display = 'none';
     resultsPanel.style.display = 'block';
 
-    // Simulate analysis results
-    // In a real implementation, this would come from the backend
-    const isDeepfake = Math.random() > 0.5;
-    const confidence = isDeepfake ?
-        (88 + Math.random() * 11) :
-        (92 + Math.random() * 7);
+    let isDeepfake;
+    let confidence;
+    let metrics = {};
+    let detailedAnalysis = {};
+    let isSimulated = false;
+
+    if (backendData && backendData.success && backendData.results) {
+        const res = backendData.results;
+        isDeepfake = res.is_deepfake;
+        confidence = res.confidence;
+        metrics = res.metrics || {};
+        detailedAnalysis = res.detailed_analysis || {};
+        isSimulated = res.mode === 'simulated';
+    } else {
+        // Fallback simulation results
+        isSimulated = true;
+        isDeepfake = Math.random() > 0.5;
+        confidence = isDeepfake ?
+            (88 + Math.random() * 11) :
+            (92 + Math.random() * 7);
+        metrics = {
+            sync_score: (85 + Math.random() * 14),
+            match_score: (82 + Math.random() * 17),
+            temporal_score: (88 + Math.random() * 11),
+            spectral_score: (86 + Math.random() * 13)
+        };
+        detailedAnalysis = {
+            mfcc_analysis: isDeepfake ? 'High-frequency spectral anomalies detected in range [2-4kHz].' : 'Vocal tract resonance patterns within normal biological variance.',
+            lip_analysis: isDeepfake ? 'Viseme-phoneme onset misalignment > 40ms detected.' : 'Lip closure events aligned with plosive phonemes.',
+            attention_analysis: isDeepfake ? 'Low cross-modal attention correlation coefficient (0.65).' : 'High cross-modal integrity (0.96) across temporal windows.'
+        };
+    }
 
     const resultIcon = document.getElementById('resultIcon');
     const resultTitle = document.getElementById('resultTitle');
@@ -184,13 +241,13 @@ function displayResults() {
         resultIcon.innerHTML = '⚠️';
         resultTitle.textContent = 'MANIPULATION DETECTED';
         resultTitle.style.color = '#ef4444'; // Red-500
-        resultSubtitle.textContent = 'High probability of lip-sync alteration detected by transformer model.';
+        resultSubtitle.textContent = 'High probability of lip-sync alteration detected by transformer model.' + (isSimulated ? ' (Simulated)' : '');
         confidenceFill.style.background = '#ef4444';
     } else {
         resultIcon.textContent = '🛡️';
         resultTitle.textContent = 'AUTHENTIC CONTENT';
         resultTitle.style.color = '#10b981'; // Emerald-500
-        resultSubtitle.textContent = 'Audio-visual synchronization verified. No anomalies found.';
+        resultSubtitle.textContent = 'Audio-visual synchronization verified. No anomalies found.' + (isSimulated ? ' (Simulated)' : '');
         confidenceFill.style.background = '#10b981';
     }
 
@@ -201,23 +258,15 @@ function displayResults() {
     }, 100);
 
     // Generate technical metrics
-    document.getElementById('syncScore').textContent = (85 + Math.random() * 14).toFixed(2);
-    document.getElementById('matchScore').textContent = (82 + Math.random() * 17).toFixed(2);
-    document.getElementById('temporalScore').textContent = (88 + Math.random() * 11).toFixed(2);
-    document.getElementById('spectralScore').textContent = (86 + Math.random() * 13).toFixed(2);
+    document.getElementById('syncScore').textContent = parseFloat(metrics.sync_score).toFixed(2);
+    document.getElementById('matchScore').textContent = parseFloat(metrics.match_score).toFixed(2);
+    document.getElementById('temporalScore').textContent = parseFloat(metrics.temporal_score).toFixed(2);
+    document.getElementById('spectralScore').textContent = parseFloat(metrics.spectral_score).toFixed(2);
 
     // Detailed analysis messages
-    document.getElementById('mfccAnalysis').textContent = isDeepfake ?
-        'High-frequency spectral anomalies detected in range [2-4kHz].' :
-        'Vocal tract resonance patterns within normal biological variance.';
-
-    document.getElementById('lipAnalysis').textContent = isDeepfake ?
-        'Viseme-phoneme onset misalignment > 40ms detected.' :
-        'Lip closure events aligned with plosive phonemes.';
-
-    document.getElementById('attentionAnalysis').textContent = isDeepfake ?
-        'Low cross-modal attention correlation coefficient (0.65).' :
-        'High cross-modal integrity (0.96) across temporal windows.';
+    document.getElementById('mfccAnalysis').textContent = detailedAnalysis.mfcc_analysis;
+    document.getElementById('lipAnalysis').textContent = detailedAnalysis.lip_analysis;
+    document.getElementById('attentionAnalysis').textContent = detailedAnalysis.attention_analysis;
 
     analysisInProgress = false;
 }
